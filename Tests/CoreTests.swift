@@ -104,6 +104,28 @@ enum CoreTests {
               "same-length page with a different middle")
         check(Matcher.pair([window(frame, page + " - Google Chrome")], [shortSurface]).isEmpty,
               "shortened title matching is Chrome only")
+        let memoryPage = "Editor - 内存用量高 - 824 MB"
+        let memoryTab = browser(frame, memoryPage + " - Google Chrome - Work")
+        let editor = surface(21, frame, title: "Editor")
+        check(Matcher.pair([memoryTab, privateA, privateB, privateC], [editor] + sameSize.dropFirst()) ==
+              [memoryTab.id:21,privateA.id:12,privateB.id:13,privateC.id:14], "Chrome AX memory usage among overlapping windows")
+        let longMemoryTab = browser(frame, page + " - 内存用量 - 1.2 GB - Google Chrome（无痕）")
+        check(Matcher.pair([longMemoryTab], [shortSurface])[longMemoryTab.id] == 16,
+              "remove memory usage before comparing shortened Chrome title")
+        for status in ["High memory usage - 1,234 MB", "Memory usage - 562\u{a0}MB", "高記憶體用量 - 1.1 GB"] {
+            let withStatus = browser(frame, "Editor - " + status + " - Google Chrome")
+            check(Matcher.pair([withStatus], [editor])[withStatus.id] == 21, "localized Chrome memory usage")
+        }
+        for suffix in ["内存用量高", "内存用量高 - bad MB", "内存用量 - 12 MB - more", "Quota - 824 MB"] {
+            let otherPage = browser(frame, "Editor - " + suffix + " - Google Chrome")
+            check(Matcher.pair([otherPage], [editor]).isEmpty, "do not strip unrelated Chrome title text")
+        }
+        let literal = surface(22, frame, title: memoryPage)
+        check(Matcher.pair([memoryTab], [literal])[memoryTab.id] == 22, "retain literal memory-like page title")
+        check(Matcher.pair([memoryTab], [editor, literal]).isEmpty, "ambiguous literal and stripped page")
+        check(Matcher.pair([memoryTab, browser(frame, "Editor - Google Chrome")], [editor]).isEmpty,
+              "different Chrome windows cannot claim one surface after removing memory usage")
+        check(Matcher.pair([window(frame, memoryTab.title)], [editor]).isEmpty, "memory suffix is Chrome only")
         check(Matcher.pair([one],[surface(7,frame,title:nil)])[one.id] == 7, "SCK title missing")
         check(Matcher.pair([window(frame,"")],[s]).count == 1, "untitled")
         check(Matcher.pair([one],[surface(7,frame.offsetBy(dx: 3,dy:0))]).isEmpty, "moved")

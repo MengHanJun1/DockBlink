@@ -51,23 +51,34 @@ enum Matcher {
         return parsed.page + " · " + parsed.label
     }
 
-    private static func chromePage(_ page: String, matches name: String) -> Bool {
-        if page == name { return true }
-        // ScreenCaptureKit can expose a Chrome title with only the first and
-        // last 32 characters. Keep collisions in pair's normal ambiguity checks.
+    private static func chromeSurfaceTitles(for row: WindowRow) -> Set<String> {
+        guard row.owner.bundleID == "com.google.Chrome", let page = chromeTitle(row.title)?.page else {
+            return []
+        }
+        // Chrome may append memory usage only to the AX title, before the app
+        // and profile. Keep the literal page too in case the text is its title.
+        var pages = [page]
+        let memory = #" - (?:内存用量高?|高?記憶體用量|Memory usage|High memory usage) - "#
+        let size = #"[0-9]+(?:,[0-9]{3})*(?:\.[0-9]+)?\h[KMGT]B\z"#
+        if page.hasSuffix("B"), let suffix = page.range(of: memory + size, options: .regularExpression),
+           suffix.lowerBound != page.startIndex {
+            pages.append(String(page[..<suffix.lowerBound]))
+        }
+        // Either form can be shortened by ScreenCaptureKit. All variants go
+        // through the same uniqueness checks in pair, even across profiles.
+        var titles = Set(pages)
         let edge = 32
-        guard name.count == 2 * edge + 1, page.count > name.count else { return false }
-        return name == "\(page.prefix(edge))…\(page.suffix(edge))"
+        for title in pages where title.count > 2 * edge + 1 {
+            titles.insert("\(title.prefix(edge))…\(title.suffix(edge))")
+        }
+        return titles
     }
 
-    private static func compatibleTitles(_ row: WindowRow, _ candidate: Surface) -> Bool {
+    private static func compatibleTitles(_ row: WindowRow, _ candidate: Surface, chromeTitles: Set<String>) -> Bool {
         guard let name = candidate.title, !name.isEmpty, !row.title.isEmpty, name != row.title else {
             return true
         }
-        if row.owner.bundleID == "com.google.Chrome", let parsed = chromeTitle(row.title),
-           chromePage(parsed.page, matches: name) {
-            return true
-        }
+        if chromeTitles.contains(name) { return true }
         // Use the OS-reported owner, never guess the brand from page text.
         guard let owner = candidate.applicationName, !owner.isEmpty else { return false }
         return [" - ", " — ", " – "].contains { delimiter in
@@ -87,8 +98,10 @@ enum Matcher {
         var degree = [UInt32: Int]()
         for row in windows {
             guard let frame = row.frame else { continue }
+            let chromeTitles = chromeSurfaceTitles(for: row)
             let candidates = surfaces.filter {
-                $0.pid == row.owner.pid && aligned($0.bounds, frame) && compatibleTitles(row, $0)
+                $0.pid == row.owner.pid && aligned($0.bounds, frame) &&
+                    compatibleTitles(row, $0, chromeTitles: chromeTitles)
             }
             for item in candidates { degree[item.id, default: 0] += 1 }
             if candidates.count == 1 {
