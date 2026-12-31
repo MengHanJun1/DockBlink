@@ -25,6 +25,14 @@ DockBlink 是一个原生 macOS 菜单栏工具。它保留系统 Dock 的点击
 - **选择指定窗口**　用辅助功能对象定位目标。若窗口已最小化，点击后尝试恢复。目标已关闭时取消操作，不会改选同名窗口。
 - **按需取图**　只在需要预览时获取单窗口静态图。捕获失败时仍可按标题切换。
 
+## 实际效果
+
+把鼠标停在 Chrome 图标上，四个窗口同时出现在 Dock 上方。最左边的缩略图里，正是 DockBlink 自己的发布页。
+
+![DockBlink 在 macOS Dock 上方显示四个 Chrome 窗口的实际截图](Docs/Images/Chrome.jpg)
+
+<p align="center"><sub>为保护隐私，截图发布前已对部分内容和标题打码。日常使用时，DockBlink 不会自动打码。</sub></p>
+
 ## 从源码安装
 
 需要 macOS 15 或更高版本，以及支持 macOS 15 SDK 的 Xcode Command Line Tools 或完整 Xcode。项目没有第三方运行时依赖，无需付费开发者账号。已在 Apple Silicon 上验证命令行构建。

@@ -25,6 +25,14 @@ DockBlink is a native macOS menu bar utility. Dock clicks, drag and drop, contex
 - **Target a specific window.** DockBlink uses the window’s Accessibility object and attempts to restore minimized windows on selection. If the window has closed, the action is cancelled.
 - **On-demand screenshots.** DockBlink requests individual still images. You can still select windows by title if an image is unavailable.
 
+## DockBlink in action
+
+Hovering over Chrome in the Dock reveals four windows. The leftmost thumbnail shows DockBlink’s own release page.
+
+![DockBlink displaying four Chrome window previews above the macOS Dock](Docs/Images/Chrome.jpg)
+
+<p align="center"><sub>Some content and titles were redacted before publication. DockBlink does not automatically blur previews.</sub></p>
+
 ## Build and install
 
 Use macOS 15 or later with Xcode Command Line Tools or full Xcode including a macOS 15 or newer SDK. The command-line build has been tested on Apple Silicon. There are no third-party runtime dependencies and no paid developer account is required.
