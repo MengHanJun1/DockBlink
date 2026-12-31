@@ -51,11 +51,21 @@ enum Matcher {
         return parsed.page + " · " + parsed.label
     }
 
+    private static func chromePage(_ page: String, matches name: String) -> Bool {
+        if page == name { return true }
+        // ScreenCaptureKit can expose a Chrome title with only the first and
+        // last 32 characters. Keep collisions in pair's normal ambiguity checks.
+        let edge = 32
+        guard name.count == 2 * edge + 1, page.count > name.count else { return false }
+        return name == "\(page.prefix(edge))…\(page.suffix(edge))"
+    }
+
     private static func compatibleTitles(_ row: WindowRow, _ candidate: Surface) -> Bool {
         guard let name = candidate.title, !name.isEmpty, !row.title.isEmpty, name != row.title else {
             return true
         }
-        if row.owner.bundleID == "com.google.Chrome", chromeTitle(row.title)?.page == name {
+        if row.owner.bundleID == "com.google.Chrome", let parsed = chromeTitle(row.title),
+           chromePage(parsed.page, matches: name) {
             return true
         }
         // Use the OS-reported owner, never guess the brand from page text.

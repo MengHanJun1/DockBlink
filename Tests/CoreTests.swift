@@ -84,6 +84,26 @@ enum CoreTests {
         check(Matcher.chromeTitle("Google Chrome") == nil, "standalone name")
         check(Matcher.chromeTitle("Notes - Google Chrome - Google Chrome（无痕）")?.page == "Notes - Google Chrome",
               "preserve embedded application text in page title")
+        let start = String(repeating: "A", count: 32), end = String(repeating: "文", count: 32)
+        let page = start + "section" + end
+        let longTab = browser(frame, page + " - Google Chrome")
+        let shortened = start + "…" + end
+        let shortSurface = surface(16, frame, title: shortened)
+        check(Matcher.pair([longTab, privateA, privateB, privateC], [shortSurface] + sameSize.dropFirst()) ==
+              [longTab.id:16,privateA.id:12,privateB.id:13,privateC.id:14], "Chrome shortened title among overlapping windows")
+        check(Matcher.pair([longTab], [surface(17, frame, title: page)])[longTab.id] == 17, "long title still matches exactly")
+        let alternateTab = browser(frame, start + "another" + end + " - Google Chrome（无痕）")
+        check(Matcher.pair([longTab, alternateTab], [shortSurface]).isEmpty, "two pages share the shortened title")
+        check(Matcher.pair([longTab], [shortSurface, surface(18, frame, title: shortened)]).isEmpty,
+              "two surfaces share the shortened title")
+        check(Matcher.pair([longTab], [surface(19, frame, title: start + "…" + start)]).isEmpty,
+              "shortened title requires both ends")
+        check(Matcher.pair([longTab], [surface(20, frame, title: start + "..." + end)]).isEmpty,
+              "three literal dots are not a Chrome ellipsis")
+        check(Matcher.pair([browser(frame, start + "x" + end + " - Google Chrome")], [shortSurface]).isEmpty,
+              "same-length page with a different middle")
+        check(Matcher.pair([window(frame, page + " - Google Chrome")], [shortSurface]).isEmpty,
+              "shortened title matching is Chrome only")
         check(Matcher.pair([one],[surface(7,frame,title:nil)])[one.id] == 7, "SCK title missing")
         check(Matcher.pair([window(frame,"")],[s]).count == 1, "untitled")
         check(Matcher.pair([one],[surface(7,frame.offsetBy(dx: 3,dy:0))]).isEmpty, "moved")
