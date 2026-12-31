@@ -1,0 +1,97 @@
+// !$*UTF8*$!
+{
+ archiveVersion = 1;
+ classes = {};
+ objectVersion = 56;
+ objects = {
+  0000000000000000000000C8 /* App.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DockBlink/App.swift"; sourceTree = "<group>"; };
+  00000000000000000000012C = {isa = PBXBuildFile; fileRef = 0000000000000000000000C8; };
+  0000000000000000000000C9 /* Hover.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DockBlink/Core/Hover.swift"; sourceTree = "<group>"; };
+  00000000000000000000012D = {isa = PBXBuildFile; fileRef = 0000000000000000000000C9; };
+  0000000000000000000000CA /* Matching.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DockBlink/Core/Matching.swift"; sourceTree = "<group>"; };
+  00000000000000000000012E = {isa = PBXBuildFile; fileRef = 0000000000000000000000CA; };
+  0000000000000000000000CB /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DockBlink/Core/Models.swift"; sourceTree = "<group>"; };
+  00000000000000000000012F = {isa = PBXBuildFile; fileRef = 0000000000000000000000CB; };
+  0000000000000000000000CC /* Preferences.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DockBlink/Preferences.swift"; sourceTree = "<group>"; };
+  000000000000000000000130 = {isa = PBXBuildFile; fileRef = 0000000000000000000000CC; };
+  0000000000000000000000CD /* PreviewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DockBlink/PreviewController.swift"; sourceTree = "<group>"; };
+  000000000000000000000131 = {isa = PBXBuildFile; fileRef = 0000000000000000000000CD; };
+  0000000000000000000000CE /* Regression.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DockBlink/Regression.swift"; sourceTree = "<group>"; };
+  000000000000000000000132 = {isa = PBXBuildFile; fileRef = 0000000000000000000000CE; };
+  0000000000000000000000CF /* AX.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DockBlink/System/AX.swift"; sourceTree = "<group>"; };
+  000000000000000000000133 = {isa = PBXBuildFile; fileRef = 0000000000000000000000CF; };
+  0000000000000000000000D0 /* Capture.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DockBlink/System/Capture.swift"; sourceTree = "<group>"; };
+  000000000000000000000134 = {isa = PBXBuildFile; fileRef = 0000000000000000000000D0; };
+  0000000000000000000000D1 /* DockProbe.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DockBlink/System/DockProbe.swift"; sourceTree = "<group>"; };
+  000000000000000000000135 = {isa = PBXBuildFile; fileRef = 0000000000000000000000D1; };
+  0000000000000000000000D2 /* Permissions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DockBlink/System/Permissions.swift"; sourceTree = "<group>"; };
+  000000000000000000000136 = {isa = PBXBuildFile; fileRef = 0000000000000000000000D2; };
+  0000000000000000000000D3 /* WindowService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DockBlink/System/WindowService.swift"; sourceTree = "<group>"; };
+  000000000000000000000137 = {isa = PBXBuildFile; fileRef = 0000000000000000000000D3; };
+  0000000000000000000000D4 /* FinderLab.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DockBlink/UI/FinderLab.swift"; sourceTree = "<group>"; };
+  000000000000000000000138 = {isa = PBXBuildFile; fileRef = 0000000000000000000000D4; };
+  0000000000000000000000D5 /* Preview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DockBlink/UI/Preview.swift"; sourceTree = "<group>"; };
+  000000000000000000000139 = {isa = PBXBuildFile; fileRef = 0000000000000000000000D5; };
+  0000000000000000000000D6 /* Settings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DockBlink/UI/Settings.swift"; sourceTree = "<group>"; };
+  00000000000000000000013A = {isa = PBXBuildFile; fileRef = 0000000000000000000000D6; };
+  0000000000000000000000D7 /* StatusArtwork.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DockBlink/UI/StatusArtwork.swift"; sourceTree = "<group>"; };
+  00000000000000000000013B = {isa = PBXBuildFile; fileRef = 0000000000000000000000D7; };
+  000000000000000000000014 = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Resources/Info.plist; sourceTree = "<group>"; };
+  000000000000000000000015 = {isa = PBXFileReference; lastKnownFileType = image.icns; path = Resources/AppIcon.icns; sourceTree = "<group>"; };
+  000000000000000000000016 = {isa = PBXBuildFile; fileRef = 000000000000000000000015; };
+  000000000000000000000017 = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = DockBlink.app; sourceTree = BUILT_PRODUCTS_DIR; };
+  000000000000000000000018 = {isa = PBXGroup; children = (000000000000000000000017,); name = Products; sourceTree = "<group>"; };
+  000000000000000000000019 = {isa = PBXGroup; children = (
+    0000000000000000000000C8 /* DockBlink/App.swift */,
+    0000000000000000000000C9 /* DockBlink/Core/Hover.swift */,
+    0000000000000000000000CA /* DockBlink/Core/Matching.swift */,
+    0000000000000000000000CB /* DockBlink/Core/Models.swift */,
+    0000000000000000000000CC /* DockBlink/Preferences.swift */,
+    0000000000000000000000CD /* DockBlink/PreviewController.swift */,
+    0000000000000000000000CE /* DockBlink/Regression.swift */,
+    0000000000000000000000CF /* DockBlink/System/AX.swift */,
+    0000000000000000000000D0 /* DockBlink/System/Capture.swift */,
+    0000000000000000000000D1 /* DockBlink/System/DockProbe.swift */,
+    0000000000000000000000D2 /* DockBlink/System/Permissions.swift */,
+    0000000000000000000000D3 /* DockBlink/System/WindowService.swift */,
+    0000000000000000000000D4 /* DockBlink/UI/FinderLab.swift */,
+    0000000000000000000000D5 /* DockBlink/UI/Preview.swift */,
+    0000000000000000000000D6 /* DockBlink/UI/Settings.swift */,
+    0000000000000000000000D7 /* DockBlink/UI/StatusArtwork.swift */,
+    000000000000000000000014, 000000000000000000000015, 000000000000000000000018,
+  ); sourceTree = "<group>"; };
+  000000000000000000000001 = {isa = PBXProject; attributes = {BuildIndependentTargetsInParallel = YES; LastUpgradeCheck = 1640; };
+   buildConfigurationList = 000000000000000000000006; compatibilityVersion = "Xcode 14.0"; developmentRegion = zh_CN; hasScannedForEncodings = 0;
+   knownRegions = (zh_CN, en, Base,); mainGroup = 000000000000000000000019; productRefGroup = 000000000000000000000018;
+   projectDirPath = ""; projectRoot = ""; targets = (000000000000000000000002,); };
+  000000000000000000000002 = {isa = PBXNativeTarget; buildConfigurationList = 000000000000000000000007; buildPhases = (000000000000000000000003, 000000000000000000000004, 000000000000000000000005,);
+   buildRules = (); dependencies = (); name = DockBlink; productName = DockBlink; productReference = 000000000000000000000017; productType = "com.apple.product-type.application"; };
+  000000000000000000000003 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (
+    00000000000000000000012C /* DockBlink/App.swift */,
+    00000000000000000000012D /* DockBlink/Core/Hover.swift */,
+    00000000000000000000012E /* DockBlink/Core/Matching.swift */,
+    00000000000000000000012F /* DockBlink/Core/Models.swift */,
+    000000000000000000000130 /* DockBlink/Preferences.swift */,
+    000000000000000000000131 /* DockBlink/PreviewController.swift */,
+    000000000000000000000132 /* DockBlink/Regression.swift */,
+    000000000000000000000133 /* DockBlink/System/AX.swift */,
+    000000000000000000000134 /* DockBlink/System/Capture.swift */,
+    000000000000000000000135 /* DockBlink/System/DockProbe.swift */,
+    000000000000000000000136 /* DockBlink/System/Permissions.swift */,
+    000000000000000000000137 /* DockBlink/System/WindowService.swift */,
+    000000000000000000000138 /* DockBlink/UI/FinderLab.swift */,
+    000000000000000000000139 /* DockBlink/UI/Preview.swift */,
+    00000000000000000000013A /* DockBlink/UI/Settings.swift */,
+    00000000000000000000013B /* DockBlink/UI/StatusArtwork.swift */,
+  ); runOnlyForDeploymentPostprocessing = 0; };
+  000000000000000000000004 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+  000000000000000000000005 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (000000000000000000000016,); runOnlyForDeploymentPostprocessing = 0; };
+  000000000000000000000006 = {isa = XCConfigurationList; buildConfigurations = (000000000000000000000008, 000000000000000000000009,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+  000000000000000000000007 = {isa = XCConfigurationList; buildConfigurations = (00000000000000000000000A, 00000000000000000000000B,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+  000000000000000000000008 = {isa = XCBuildConfiguration; buildSettings = { SDKROOT = macosx; MACOSX_DEPLOYMENT_TARGET = 15.0; ONLY_ACTIVE_ARCH = YES; SWIFT_OPTIMIZATION_LEVEL = "-Onone"; }; name = Debug; };
+  000000000000000000000009 = {isa = XCBuildConfiguration; buildSettings = { SDKROOT = macosx; MACOSX_DEPLOYMENT_TARGET = 15.0; SWIFT_COMPILATION_MODE = wholemodule; SWIFT_OPTIMIZATION_LEVEL = "-O"; }; name = Release; };
+  00000000000000000000000A = {isa = XCBuildConfiguration; buildSettings = { CODE_SIGN_IDENTITY = "-"; CODE_SIGN_STYLE = Manual; ENABLE_APP_SANDBOX = NO; GENERATE_INFOPLIST_FILE = NO; INFOPLIST_FILE = Resources/Info.plist; LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks"; PRODUCT_BUNDLE_IDENTIFIER = local.dockblink.DockBlink; PRODUCT_NAME = DockBlink; SWIFT_VERSION = 5.0; }; name = Debug; };
+  00000000000000000000000B = {isa = XCBuildConfiguration; buildSettings = { CODE_SIGN_IDENTITY = "-"; CODE_SIGN_STYLE = Manual; ENABLE_APP_SANDBOX = NO; GENERATE_INFOPLIST_FILE = NO; INFOPLIST_FILE = Resources/Info.plist; LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks"; PRODUCT_BUNDLE_IDENTIFIER = local.dockblink.DockBlink; PRODUCT_NAME = DockBlink; SWIFT_VERSION = 5.0; }; name = Release; };
+ };
+ rootObject = 000000000000000000000001;
+}

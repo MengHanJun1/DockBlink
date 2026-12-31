@@ -1,0 +1,20 @@
+.build/
+build/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+.DS_Store
+
+# Keep local research, user-specific diagnostics and previous versions private.
+.local/
+.swiftpm/
+*.app/
+*.dSYM/
+*.xcarchive/
+*.xcresult/
+*.log
+.env
+.env.*
+*.p12
+*.mobileprovision
+*.provisionprofile
