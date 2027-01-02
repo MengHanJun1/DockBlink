@@ -104,6 +104,26 @@ enum CoreTests {
               "same-length page with a different middle")
         check(Matcher.pair([window(frame, page + " - Google Chrome")], [shortSurface]).isEmpty,
               "shortened title matching is Chrome only")
+        // Both lengths occur at the same window size as the page changes.
+        let mixed = String(repeating: "文", count: 10) + String(repeating: "a", count: 54)
+        let narrow = surface(23, frame, title: String(mixed.prefix(24)) + "…" + String(mixed.suffix(24)))
+        let wide = String(repeating: "a", count: 33) + "omitted!" + end
+        let uneven = surface(24, frame, title: String(wide.prefix(33)) + "…" + end)
+        let mixedTab = browser(frame, mixed + " - Google Chrome - Work")
+        let wideTab = browser(frame, wide + " - Google Chrome")
+        check(Matcher.pair([mixedTab, wideTab, privateA], [uneven, sameSize[1], narrow]) ==
+              [mixedTab.id:23, wideTab.id:24, privateA.id:12], "variable Chrome elision at 24/24 and 33/32")
+        let unevenOtherSide = surface(27, frame, title: String(wide.prefix(24)) + "…" + String(wide.suffix(29)))
+        check(Matcher.pair([wideTab], [unevenOtherSide])[wideTab.id] == 27, "both sides may retain different lengths")
+        let sameEnds = String(mixed.prefix(24)) + "different middle" + String(mixed.suffix(24))
+        check(Matcher.pair([mixedTab, browser(frame, sameEnds + " - Google Chrome")], [narrow]).isEmpty,
+              "variable elision retains ambiguity checks")
+        check(Matcher.pair([wideTab], [surface(25, frame, title: "aaa…文文文")]).isEmpty,
+              "short fragments do not identify a Chrome window")
+        check(Matcher.pair([wideTab], [surface(26, frame, title: "a…" + end)]).isEmpty,
+              "one-sided ellipsis is not a match")
+        let statusTab = browser(frame, mixed + " - 内存用量高 - 934 MB - Google Chrome - Work")
+        check(Matcher.pair([statusTab], [narrow])[statusTab.id] == 23, "memory usage with variable elision")
         let memoryPage = "Editor - 内存用量高 - 824 MB"
         let memoryTab = browser(frame, memoryPage + " - Google Chrome - Work")
         let editor = surface(21, frame, title: "Editor")

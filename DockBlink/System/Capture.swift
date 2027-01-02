@@ -26,11 +26,14 @@ final class Capture {
     private var rows = [WindowRow]()
     private var scale: CGFloat = 1
     private var discovered = false
+    private var retryIDs = Set<UUID>()
+    private var retries = 0
     private var watchdog: DispatchWorkItem?
     private var expiry: DispatchWorkItem?
     private var quietUntil = 0.0
     private var now: TimeInterval { ProcessInfo.processInfo.systemUptime }
     var revoked: (() -> Void)?
+    var requestRefresh: (() -> Void)?
 
     init(_ model: CardModel) {
         self.model = model
@@ -42,6 +45,8 @@ final class Capture {
     func cancel(clearCache: Bool = false) {
         session = UUID()
         pending.removeAll(); surfaces.removeAll(); rows.removeAll()
+        retryIDs.removeAll()
+        retries = 0
         discovered = false
         watchdog?.cancel()
         watchdog = nil
@@ -62,7 +67,16 @@ final class Capture {
     }
 
     func show(_ current: [WindowRow], scale: CGFloat, initialCount: Int) {
-        guard current != rows || scale != self.scale else { return }
+        if current == rows && scale == self.scale {
+            // A fresh AX scan can still have the same titles while the capture
+            // service has caught up. Don't restart any outstanding jobs.
+            guard !retryIDs.isDisjoint(with: visible), discovery == nil, pending.isEmpty,
+                  !slots.active.contains(where: { $0.token == session }), now >= quietUntil else { return }
+            retries += 1
+        } else {
+            retries = 0
+        }
+        retryIDs.removeAll()
         let old = rows
         let lost = Set(old.map(\.id)).subtracting(current.map(\.id))
         let changed = Set(current.filter { !old.contains($0) }.map(\.id)).union(lost)
@@ -97,6 +111,7 @@ final class Capture {
             if discovered { enqueue(row); pump() }
         } else {
             visible.remove(id)
+            retryIDs.remove(id)
             pending.removeAll { $0.row.id == id }
             model.images.removeValue(forKey: id)
             model.previous.remove(id)
@@ -105,6 +120,18 @@ final class Capture {
 
     private func markMissing() {
         model.unavailable.formUnion(rows.filter { model.images[$0.id] == nil }.map(\.id))
+    }
+
+    private func retryOrMarkMissing(_ id: UUID) {
+        guard let requestRefresh, retries < 2 else {
+            model.unavailable.insert(id)
+            return
+        }
+        // Coalesce failures into one early AX rescan. If still missing, use
+        // the panel's next regular scan for a final attempt.
+        let first = retryIDs.isEmpty
+        retryIDs.insert(id)
+        if first && retries == 0 { requestRefresh() }
     }
 
     private func discoverIfNeeded() {
@@ -168,7 +195,7 @@ final class Capture {
         }
         guard let window = surfaces[row.id] else {
             model.images.removeValue(forKey: row.id)
-            model.unavailable.insert(row.id)
+            retryOrMarkMissing(row.id)
             return
         }
         if model.images[row.id] != nil,
@@ -212,7 +239,7 @@ final class Capture {
         guard job.ticket.token == session, visible.contains(id), rows.contains(job.row),
               surfaces[id]?.windowID == job.window.windowID, check() else { return }
         guard let image, image.width >= 4, image.height >= 4 else {
-            model.unavailable.insert(id)
+            retryOrMarkMissing(id)
             return
         }
         let cost = image.bytesPerRow * image.height

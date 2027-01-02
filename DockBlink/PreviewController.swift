@@ -44,6 +44,7 @@ final class PreviewController {
     init(_ settings: Preferences) {
         prefs = settings
         capture.revoked = { [weak self] in self?.configure(); self?.changed?() }
+        capture.requestRefresh = { [weak self] in self?.requestRefresh() }
         pressure.setEventHandler { [weak self] in self?.configure() }
         pressure.resume()
         host.model.choose = { [weak self] row in self?.choose(row) }
